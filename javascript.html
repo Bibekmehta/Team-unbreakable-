@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eStudy · JavaScript course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* keep all original styles exactly */
+        .dropdown-enter {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+        }
+        .dropdown-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .mobile-menu-open {
+            transform: translateX(0) !important;
+        }
+        .pdf-card-hover {
+            transition: all 0.2s ease;
+        }
+        .pdf-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .hero-gradient {
+            background: linear-gradient(145deg, #f9f5ff 0%, #ffffff 80%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+
+        <section class="gsap">
+        <div class="hero-gradient rounded-3xl p-8 md:p-10 border border-purple-200 shadow-sm mb-12">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 text-purple-700 font-semibold text-sm tracking-wide uppercase mb-3">
+                        <i class="fa-brands fa-js text-2xl"></i>
+                        <span>•</span>
+                        <i class="fa-regular fa-file-code text-2xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+                        JavaScript <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-purple-400">mastery pack</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg max-w-xl mt-4 leading-relaxed">
+                        From closures to async — download free PDFs, cheatsheets, and full ebook chapters. Build real projects.
+                    </p>
+                    <div class="flex items-center gap-4 mt-6">
+                        
+                        <span class="flex items-center gap-1 text-sm bg-blue-100 text-blue-800 px-3 py-1.5 rounded-full">
+                            <i class="fa-regular fa-star"></i> beginner to advanced
+                        </span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="bg-white p-3 rounded-2xl shadow-md rotate-2 hover:rotate-0 transition-transform duration-200">
+                        <i class="fa-brands fa-js text-7xl text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- breadcrumb (Courses / JavaScript) -->
+         <section class="gsap">
+        <div class="mb-8 flex items-center text-sm text-purple-600 font-medium">
+            <a href="#" class="hover:underline">Courses</a>
+            <i class="fa-solid fa-chevron-right mx-2 text-xs text-gray-400"></i>
+            <span class="text-gray-700">JavaScript</span>
+        </div>
+        </section>
+
+        <!-- PDF grid : 6 cards + 1 special (all JavaScript themed) -->
+         <section class="gsap">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+
+            <!-- card 1 : JS fundamentals -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-yellow-400 to-yellow-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-50 rounded-lg flex items-center justify-center text-yellow-600 text-xl">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">JavaScript fundamentals</h2>
+                            <span class="text-xs text-gray-500">18 pages · 1.6 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">Variables, scopes, hoisting, closures — everything you need to start strong.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 2 : functions & scope -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-orange-400 to-orange-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center text-orange-600 text-xl">
+                            <i class="fa-solid fa-f"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">Functions & scope deep dive</h2>
+                            <span class="text-xs text-gray-500">22 pages · 2.3 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">First-class functions, IIFE, this, call/apply/bind, and lexical scoping.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 3 : arrays & objects -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-green-400 to-green-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-green-600 text-xl">
+                            <i class="fa-solid fa-table"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">Arrays, objects & prototypes</h2>
+                            <span class="text-xs text-gray-500">24 pages · 2.5 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">Array methods, object manipulation, prototypal inheritance, and classes.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 4 : asynchronous JS -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-blue-400 to-blue-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">Async JavaScript</h2>
+                            <span class="text-xs text-gray-500">20 pages · 2.1 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">Callbacks, promises, async/await, event loop — write non‑blocking code.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 5 : DOM & events -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-pink-400 to-pink-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-pink-50 rounded-lg flex items-center justify-center text-pink-600 text-xl">
+                            <i class="fa-solid fa-window-maximize"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">DOM manipulation & events</h2>
+                            <span class="text-xs text-gray-500">19 pages · 2.0 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">Selectors, traversal, event delegation, and creating interactive UIs.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- card 6 : modern ES6+ -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden pdf-card-hover">
+                <div class="h-2 w-full bg-gradient-to-r from-purple-400 to-purple-300"></div>
+                <div class="p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-purple-600 text-xl">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-lg text-gray-800">ES6+ & modern features</h2>
+                            <span class="text-xs text-gray-500">26 pages · 2.8 MB</span>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm line-clamp-2">Destructuring, spread, modules, maps, sets, and new syntax sugar.</p>
+                    <div class="mt-5 flex items-center justify-between">
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-download"></i> Download
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium transition">
+                            <i class="fa-solid fa-eye"></i> View
+                        </a>
+                        <i class="fa-regular fa-bookmark text-gray-300 hover:text-purple-400 cursor-pointer"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- special full eBook card for JavaScript -->
+            <div class="md:col-span-2 lg:col-span-1 bg-gradient-to-br from-yellow-100 to-orange-50 rounded-2xl border border-yellow-200 p-5 pdf-card-hover flex flex-col sm:flex-row items-center gap-4">
+                <div class="bg-white p-3 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-book-open text-3xl text-yellow-600"></i>
+                </div>
+                <div class="flex-1 text-center sm:text-left">
+                    <h2 class="font-bold text-xl text-gray-800">Complete JavaScript eBook</h2>
+                    <p class="text-sm text-gray-600">420 pages · projects included</p>
+                </div>
+                <a href="#" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-md transition flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-download"></i> Full PDF
+                </a>
+            </div>
+        </div>
+        </section>
+
+        <!-- preview card: JavaScript code snippet -->
+         <section class="gsap">
+        <div class="mt-12 bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden">
+            <div class="bg-gray-100 px-5 py-3 flex items-center gap-2 border-b border-gray-200">
+                <i class="fa-regular fa-eye text-purple-500"></i>
+                <span class="font-medium text-gray-700">JavaScript closure – PDF preview</span>
+                <span class="ml-auto text-xs bg-yellow-200 text-yellow-800 px-3 py-1 rounded-full">exclusive excerpt</span>
+            </div>
+            <div class="p-5 bg-gray-50 font-mono text-sm text-gray-700 overflow-x-auto">
+                <pre class="text-gray-800">// closure example (from "functions & scope" PDF)
+function createCounter() {
+  let count = 0;
+  return function() {
+    count++;
+    return count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2</pre>
+            </div>
+            <div class="bg-white px-5 py-3 text-xs text-gray-400 border-t border-gray-100 flex items-center gap-2">
+                <i class="fa-regular fa-file-lines"></i> Full content available in "Functions & scope deep dive" PDF
+            </div>
+        </div>
+        </section>
+
+        <section class="gsap">
+        <div class="mt-12 bg-purple-50 border border-purple-200 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
+            <div class="bg-white p-4 rounded-full shadow-sm">
+                <i class="fa-regular fa-file-pdf text-4xl text-purple-600"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold text-gray-800">Need a specific JavaScript topic? 📘</h3>
+                <p class="text-gray-700">All materials are free to download. You can also request additional chapters or topic‑wise exercises. We update the library weekly.</p>
+            </div>
+            <button class="md:ml-auto bg-white border border-purple-300 hover:bg-purple-100 text-purple-700 px-6 py-3 rounded-full font-medium transition flex items-center gap-2">
+                <i class="fa-regular fa-envelope"></i> Request resource
+            </button>
+        </div>
+        </section>
+    </main>
+
+    <!-- ===== EXACT SAME FOOTER ===== -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6 mt-16">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4">eStudy<span class="text-white">.</span></h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Building the ultimate learning hub for curious minds. Interactive, inclusive, and intelligent.</p>
+                    <div class="flex space-x-5">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">All courses</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Question bank</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Popular tracks</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Web development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Data science</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mobile design</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Help & support</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3"><i class="fa-solid fa-location-dot text-gray-400 mt-1"></i><span class="text-gray-400">Biratnagar, Nepal</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-phone text-gray-400"></i><span class="text-gray-400">+977 9800000000</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-envelope text-gray-400"></i><span class="text-gray-400">anotheruser67@mail.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>© 2025 eStudy. All rights reserved. — learn differently</p>
+                <div class="flex space-x-6 mt-3 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy</a>
+                    <a href="#" class="hover:text-white transition">Terms</a>
+                    <a href="#" class="hover:text-white transition">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS (unchanged) -->
+    <script>
+        (function () {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const coursesToggle = document.getElementById('mobileCoursesToggle');
+            const coursesMenu = document.getElementById('mobileCoursesMenu');
+            const coursesChevron = document.getElementById('coursesChevron');
+            const questionToggle = document.getElementById('mobileQuestionToggle');
+            const questionMenu = document.getElementById('mobileQuestionMenu');
+            const questionChevron = document.getElementById('questionChevron');
+
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('mobile-menu-open');
+                });
+                closeBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('mobile-menu-open');
+                });
+            }
+
+            if (coursesToggle && coursesMenu && coursesChevron) {
+                coursesToggle.addEventListener('click', () => {
+                    const isHidden = coursesMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        coursesMenu.classList.remove('hidden');
+                        coursesChevron.style.transform = 'rotate(180deg)';
+                    } else {
+                        coursesMenu.classList.add('hidden');
+                        coursesChevron.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+
+            if (questionToggle && questionMenu && questionChevron) {
+                questionToggle.addEventListener('click', () => {
+                    const isHidden = questionMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        questionMenu.classList.remove('hidden');
+                        questionChevron.style.transform = 'rotate(180deg)';
+                    } else {
+                        questionMenu.classList.add('hidden');
+                        questionChevron.style.transform = 'rotate(0deg)';
+                    }
+                });
+            }
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu) mobileMenu.classList.remove('mobile-menu-open');
+                });
+            });
+        })();
+        // GSAP Animation Code
+  document.addEventListener('DOMContentLoaded', function () {
+    // Register ScrollTrigger plugin
+    if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Animation for all sections with class 'gsap'
+    gsap.utils.toArray(".gsap").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 70,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          markers: false
+        }
+      });
+    });
+
+    // Special animation for grid items (cards)
+    if (document.querySelector('.countries .grid > div')) {
+      gsap.from(".countries .grid > div", {
+        opacity: 1,
+        y: 10,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.2)",
+        scrollTrigger: {
+          trigger: ".countries .grid",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+
+
+  });
+  var errorBox = document.getElementById("errorBox");
+  errorBox.style.display = "block"; // Show the box
+  setTimeout(function () {
+    errorBox.style.display = "none"; // Hide the box after 3 seconds
+  }, 3000);
+
+   
+    </script>
+    <style>
+        .mobile-menu-open { transform: translateX(0) !important; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</body>
+</html>

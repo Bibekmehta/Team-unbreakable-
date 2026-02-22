@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStudy · quiz & contact</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dropdown-enter {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+        }
+
+        .dropdown-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hover-card-elevate {
+            transition: all 0.25s ease;
+        }
+
+        .hover-card-elevate:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px rgba(147, 51, 234, 0.15), 0 8px 15px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .support-glow {
+            background: linear-gradient(145deg, #ffffff 0%, #faf5ff 100%);
+        }
+
+        .faq-transition {
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .quiz-option {
+            transition: all 0.15s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-option.selected {
+            border-color: #8b5cf6;
+            background-color: #f5f3ff;
+        }
+        .quiz-option.correct-highlight {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+        .quiz-option.wrong-highlight {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+    <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+        <section class="gsap">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                <i class="fa-regular fa-lightbulb mr-2"></i> IT sector quiz · <span id="questionCountDisplay">0</span> questions
+            </div>
+            <h1
+                class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-500 mb-4">
+                test your IT knowledge
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">Answer IT & programming questions. Get a detailed report card at the end.</p>
+        </div>
+        </section>
+
+        <section class="gsap">
+        <div class="bg-white rounded-3xl shadow-md border border-purple-100 p-6 md:p-8 mb-14">
+            <div id="quizContainer">
+                <div class="flex flex-wrap items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <i class="fa-solid fa-comments mr-3 text-purple-600"></i>
+                        <span id="currentQuestionDisplay">Question 1 / <span id="totalQuestions">10</span></span>
+                    </h2>
+                    <div class="bg-purple-50 px-4 py-2 rounded-full text-purple-700 font-semibold">
+                        <span id="scoreDisplay">0</span> / <span id="totalQuestionsScore">10</span> correct
+                    </div>
+                </div>
+
+                <div id="questionCard" class="bg-gray-50/80 rounded-2xl p-6 border border-gray-100">
+                    <p id="questionText" class="text-xl text-gray-800 font-medium mb-6">Loading question...</p>
+
+                    <div id="optionsContainer" class="space-y-3">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between mt-8">
+                        <button id="prevBtn" class="px-6 py-2.5 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition disabled:opacity-30 disabled:pointer-events-none">
+                            <i class="fa-solid fa-circle-chevron-left mr-2"></i> Previous
+                        </button>
+                        <div>
+                            <button id="submitQuizBtn" class="bg-purple-700 hover:bg-purple-800 text-white font-semibold px-8 py-2.5 rounded-full transition hidden">Submit & see report</button>
+                            <button id="nextBtn" class="bg-purple-700 hover:bg-purple-800 text-white font-semibold px-8 py-2.5 rounded-full transition">
+                                Next <i class="fa-solid fa-circle-chevron-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reportCard" class="hidden mt-6 bg-purple-50/60 rounded-3xl p-6 border-2 border-purple-200">
+                <h3 class="text-3xl font-bold text-gray-800 mb-3 flex items-center"><i class="fa-regular fa-rectangle-list text-purple-600 mr-3"></i>Your report card</h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl">
+                        <p class="text-gray-500">Total score</p>
+                        <p class="text-4xl font-bold text-purple-700"><span id="reportScore">0</span>/<span id="reportTotal">10</span></p>
+                        <p id="reportPercentage" class="text-gray-600 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl">
+                        <p class="text-gray-500">Performance</p>
+                        <p id="performanceMessage" class="text-xl font-semibold text-gray-800">Good job!</p>
+                        <p id="suggestionText" class="text-sm text-gray-500 mt-1">Keep learning</p>
+                    </div>
+                </div>
+                <div class="mt-6 bg-white p-5 rounded-2xl">
+                    <p class="font-semibold text-gray-800 mb-2">📋 Detailed answers review</p>
+                    <div id="reviewList" class="space-y-2 max-h-60 overflow-y-auto text-sm">
+                    </div>
+                </div>
+                <div class="flex space-x-3 mt-6">
+                    <!-- Added icon for Restart button: fa-arrow-rotate-left -->
+                    <button id="restartQuizBtn" class="bg-purple-100 hover:bg-purple-200 text-purple-800 font-semibold px-6 py-3 rounded-full transition"><i class="fa-solid fa-arrow-rotate-left mr-2"></i>Restart quiz</button>
+                    <button id="hideReportBtn" class="border border-gray-300 hover:bg-gray-100 px-6 py-3 rounded-full transition">Continue browsing</button>
+                </div>
+            </div>
+        </div>
+        </section>
+    </main>
+     <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4 max-w-7xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4">eStudy<span class="text-white">.</span></h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Building the ultimate learning hub for curious minds.
+                        Interactive, inclusive, and intelligent.</p>
+                    <div class="flex space-x-5">
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Home</a>
+                        </li>
+                        <li><a href="html&css.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">All
+                                courses</a></li>
+                        <li><a href="practice.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Question
+                                bank</a></li>
+                        <li><a href="ai.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">AI BOOt
+                            </a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Popular tracks</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Web
+                                development</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Data
+                                science</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Mobile
+                                design</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Machine
+                                learning</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Cloud
+                                computing</a></li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Help & support</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Biratnagar, Nepal</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                            <span class="text-gray-400">+977 9800000000</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                            <span class="text-gray-400">anotheruser67@mail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- bottom copyright -->
+            <div
+                class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>© 2025 eStudy. All rights reserved. — learn differently</p>
+                <div class="flex space-x-6 mt-3 md:mt-0">
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Privacy</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Terms</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ========== QUESTION BANK ==========
+            // TO ADD MORE QUESTIONS: simply add new objects to this array.
+            // Each question needs: question, options (array of 4 strings), correct (index 0-3)
+            const questions = [
+                {
+                    question: "What does CPU stand for?",
+                    options: ["Central Processing Unit", "Computer Personal Unit", "Central Process Utility", "Core Performance Unit"],
+                    correct: 0
+                },
+                {
+                    question: "Which language is primarily used for web development?",
+                    options: ["Python", "Java", "JavaScript", "C++"],
+                    correct: 2
+                },
+                {
+                    question: "What does HTML stand for?",
+                    options: ["Hyper Trainer Markup Language", "Hyper Text Markup Language", "High Text Machine Language", "Hyper Transfer Markup Language"],
+                    correct: 1
+                },
+                {
+                    question: "Which of these is a version control system?",
+                    options: ["Git", "Jira", "Slack", "Postman"],
+                    correct: 0
+                },
+                {
+                    question: "What is the main function of an operating system?",
+                    options: ["Manage hardware and software", "Browse the internet", "Create documents", "Design graphics"],
+                    correct: 0
+                },
+                {
+                    question: "Which protocol is used to securely transfer web pages?",
+                    options: ["HTTP", "HTTPS", "FTP", "SMTP"],
+                    correct: 1
+                },
+                {
+                    question: "What is the correct file extension for Python files?",
+                    options: [".py", ".pt", ".pyth", ".pn"],
+                    correct: 0
+                },
+                {
+                    question: "Which of these is a database query language?",
+                    options: ["SQL", "Java", "HTML", "CSS"],
+                    correct: 0
+                },
+                {
+                    question: "What does RAM stand for?",
+                    options: ["Read Access Memory", "Random Access Memory", "Rapid Access Module", "Readily Available Memory"],
+                    correct: 1
+                },
+                {
+                    question: "Which company developed the Windows operating system?",
+                    options: ["Apple", "Google", "Microsoft", "IBM"],
+                    correct: 2
+                },
+                // ===== ADD NEW QUESTIONS BELOW THIS LINE =====
+                // Example (uncomment to add):
+                // {
+                //     question: "What does GPU stand for?",
+                //     options: ["Graphics Processing Unit", "General Processing Unit", "Graphical Performance Unit", "Gaming Processor Unit"],
+                //     correct: 0
+                // },
+                // {
+                //     question: "Which programming language is known as the 'language of the web'?",
+                //     options: ["Python", "Java", "JavaScript", "C#"],
+                //     correct: 2
+                // }
+            ];
+
+            // Update total question count displays (dynamically)
+            document.getElementById('questionCountDisplay').innerText = questions.length;
+            document.getElementById('totalQuestions').innerText = questions.length;
+            document.getElementById('totalQuestionsScore').innerText = questions.length;
+            document.getElementById('reportTotal').innerText = questions.length;
+
+            let currentIndex = 0;
+            let userAnswers = new Array(questions.length).fill(null);  // store selected option index per question
+            let quizSubmitted = false;
+
+            const questionText = document.getElementById('questionText');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitQuizBtn');
+            const currentQDisplay = document.getElementById('currentQuestionDisplay');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const quizContainer = document.getElementById('quizContainer');
+            const reportCard = document.getElementById('reportCard');
+            const reportScore = document.getElementById('reportScore');
+            const reportPercentage = document.getElementById('reportPercentage');
+            const performanceMessage = document.getElementById('performanceMessage');
+            const suggestionText = document.getElementById('suggestionText');
+            const reviewList = document.getElementById('reviewList');
+            const restartBtn = document.getElementById('restartQuizBtn');
+            const hideReportBtn = document.getElementById('hideReportBtn');
+
+            function updateScore() {
+                if (quizSubmitted) {
+                    let correctCount = 0;
+                    for (let i = 0; i < questions.length; i++) {
+                        if (userAnswers[i] === questions[i].correct) correctCount++;
+                    }
+                    scoreDisplay.innerText = correctCount;
+                } else {
+                    let answeredCount = userAnswers.filter(a => a !== null).length;
+                    scoreDisplay.innerText = answeredCount;
+                }
+            }
+
+            function renderQuestion(index) {
+                const q = questions[index];
+                questionText.innerText = q.question;
+                let htmlStr = '';
+                for (let i = 0; i < q.options.length; i++) {
+                    let selectedClass = (userAnswers[index] === i) ? 'selected' : '';
+                    htmlStr += `<div data-opt-index="${i}" class="quiz-option p-4 rounded-xl bg-white border border-gray-200 hover:border-purple-300 flex items-center ${selectedClass}">`;
+                    htmlStr += `<div class="w-5 h-5 rounded-full border-2 mr-3 flex items-center justify-center ${selectedClass === 'selected' ? 'border-purple-600 bg-purple-600' : 'border-gray-300'}">`;
+                    if (selectedClass === 'selected') htmlStr += `<div class="w-2.5 h-2.5 bg-white rounded-full"></div>`;
+                    htmlStr += `</div><span class="text-gray-800">${q.options[i]}</span></div>`;
+                }
+                optionsContainer.innerHTML = htmlStr;
+
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.addEventListener('click', (e) => {
+                        if (quizSubmitted) return; 
+                        const idx = parseInt(opt.dataset.optIndex);
+                        optionsContainer.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+                        opt.classList.add('selected');
+                        document.querySelectorAll('.quiz-option div.w-5').forEach((circle, i) => {
+                            if (i === idx) {
+                                circle.classList.add('border-purple-600', 'bg-purple-600');
+                                circle.classList.remove('border-gray-300');
+                                circle.innerHTML = '<div class="w-2.5 h-2.5 bg-white rounded-full"></div>';
+                            } else {
+                                circle.classList.remove('border-purple-600', 'bg-purple-600');
+                                circle.classList.add('border-gray-300');
+                                circle.innerHTML = '';
+                            }
+                        });
+                        userAnswers[currentIndex] = idx;
+                        updateScore();
+                    });
+                });
+
+                currentQDisplay.innerText = `Question ${index+1} / ${questions.length}`;
+                if (index === 0) prevBtn.disabled = true; else prevBtn.disabled = false;
+                if (index === questions.length - 1) {
+                    nextBtn.classList.add('hidden');
+                    submitBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.classList.remove('hidden');
+                    submitBtn.classList.add('hidden');
+                }
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion(currentIndex);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < questions.length - 1) {
+                    currentIndex++;
+                    renderQuestion(currentIndex);
+                }
+            });
+
+            submitBtn.addEventListener('click', () => {
+                quizSubmitted = true;
+                let correct = 0;
+                for (let i = 0; i < questions.length; i++) {
+                    if (userAnswers[i] === questions[i].correct) correct++;
+                }
+                const percent = Math.round((correct / questions.length) * 100);
+                reportScore.innerText = correct;
+                reportPercentage.innerText = percent + '%';
+                let perf = '';
+                let suggestion = '';
+                if (percent >= 80) { perf = 'Excellent!'; suggestion = 'You have strong IT fundamentals.'; }
+                else if (percent >= 60) { perf = 'Good job'; suggestion = 'A bit more practice will make you expert.'; }
+                else if (percent >= 40) { perf = 'Fair effort'; suggestion = 'Review core concepts and retry.'; }
+                else { perf = 'Needs improvement'; suggestion = 'Keep learning — IT takes time!'; }
+                performanceMessage.innerText = perf;
+                suggestionText.innerText = suggestion;
+
+                let reviewHtml = '';
+                for (let i = 0; i < questions.length; i++) {
+                    let statusIcon = (userAnswers[i] === questions[i].correct) ? '✅' : '❌';
+                    let correctAns = questions[i].options[questions[i].correct];
+                    let userAnsTxt = (userAnswers[i] !== null) ? questions[i].options[userAnswers[i]] : 'not answered';
+                    reviewHtml += `<div class="border-b pb-1 flex justify-between"><span><span class="font-mono mr-2">${i+1}.</span>${statusIcon} ${questions[i].question.substring(0,30)}…</span><span class="text-xs text-gray-500">correct: ${correctAns}</span></div>`;
+                }
+                reviewList.innerHTML = reviewHtml;
+
+                quizContainer.classList.add('hidden');
+                reportCard.classList.remove('hidden');
+            });
+
+            restartBtn.addEventListener('click', () => {
+                userAnswers = new Array(questions.length).fill(null);
+                currentIndex = 0;
+                quizSubmitted = false;
+                quizContainer.classList.remove('hidden');
+                reportCard.classList.add('hidden');
+                renderQuestion(0);
+                updateScore();
+            });
+
+            hideReportBtn.addEventListener('click', () => {
+                reportCard.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+            });
+
+            renderQuestion(0);
+            updateScore();
+
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+                closeBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+                document.querySelectorAll('#mobile-menu a, #mobile-menu button:not(#mobileCoursesToggle):not(#mobileQuestionToggle)').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full')));
+            }
+            function toggle(btn, menu, chev) {
+                if (!btn || !menu || !chev) return;
+                btn.addEventListener('click', (e) => { e.preventDefault(); menu.classList.toggle('hidden'); chev.classList.toggle('rotate-180'); });
+            }
+            toggle(document.getElementById('mobileCoursesToggle'), document.getElementById('mobileCoursesMenu'), document.getElementById('coursesChevron'));
+            toggle(document.getElementById('mobileQuestionToggle'), document.getElementById('mobileQuestionMenu'), document.getElementById('questionChevron'));
+        })();
+        // GSAP Animation Code
+  document.addEventListener('DOMContentLoaded', function () {
+    // Register ScrollTrigger plugin
+    if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Animation for all sections with class 'gsap'
+    gsap.utils.toArray(".gsap").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 70,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          markers: false
+        }
+      });
+    });
+
+    // Special animation for grid items (cards)
+    if (document.querySelector('.countries .grid > div')) {
+      gsap.from(".countries .grid > div", {
+        opacity: 1,
+        y: 10,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.2)",
+        scrollTrigger: {
+          trigger: ".countries .grid",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+
+
+  });
+  var errorBox = document.getElementById("errorBox");
+  errorBox.style.display = "block"; // Show the box
+  setTimeout(function () {
+    errorBox.style.display = "none"; // Hide the box after 3 seconds
+  }, 3000);
+
+   
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStudy · AI chat boot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css-all.min.css">
+    <style>
+        /* existing utility styles (kept consistent) */
+        .dropdown-enter { opacity:0; transform:translateY(-8px); pointer-events:none; }
+        .dropdown-active { opacity:1; transform:translateY(0); pointer-events:auto; transition:opacity 0.2s ease, transform 0.2s ease; }
+        .group:hover .dropdown-menu { opacity:1; transform:translateY(0); pointer-events:auto; }
+        .hover-card-elevate { transition:all 0.25s ease; }
+        .hover-card-elevate:hover { transform:translateY(-6px); box-shadow:0 25px 30px -12px rgba(147,51,234,0.15), 0 8px 15px -8px rgba(0,0,0,0.1); }
+        
+        /* chat boot specific */
+        .chat-boot-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .message-bubble {
+            transition: all 0.2s ease;
+        }
+        .typing-indicator span {
+            animation: blink 1.4s infinite;
+            background-color: #8b5cf6;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink {
+            0%, 60%, 100% { opacity: 0.3; transform: scale(0.9); }
+            30% { opacity: 1; transform: scale(1.1); }
+        }
+        .suggestion-chip {
+            transition: all 0.15s;
+            cursor: pointer;
+            border: 1px solid #e9d5ff;
+            background-color: #faf5ff;
+        }
+        .suggestion-chip:hover {
+            background-color: #ede9fe;
+            border-color: #c084fc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -8px #a855f7;
+        }
+        .message-appear {
+            animation: fadeInUp 0.25s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+
+   <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <!-- header -->
+         <section class="gsap">
+        <div class="text-center mb-8">
+            <span class="inline-block px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold tracking-wide mb-3">🤖 24/7 learning assistant</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 mb-2">AI Chat Boot</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Ask anything about courses, projects, or doubts — get instant, friendly help.</p>
+        </div>
+        </section>
+
+        <!-- chat boot main card -->
+         <section class="gsap">
+        <div class="chat-boot-container bg-white rounded-3xl shadow-2xl overflow-hidden border border-purple-100 flex flex-col lg:flex-row">
+            <!-- left panel: suggestions / avatar (visible on larger screens) -->
+            <div class="lg:w-1/3 bg-gradient-to-b from-purple-50 to-white p-6 border-r border-purple-100">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-28 h-28 rounded-full bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center text-white shadow-xl mb-4">
+                        <i class="fa-solid fa-robot text-5xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800">Boot</h2>
+                    <p class="text-purple-600 font-medium">iStudy AI assistant</p>
+                    <div class="mt-6 w-full">
+                        <div class="bg-purple-100 rounded-2xl p-4 text-left">
+                            <p class="text-sm text-gray-700 font-medium flex items-center gap-2"><i class="fa-regular fa-circle-check text-purple-600"></i> I can help with:</p>
+                            <ul class="mt-2 text-sm text-gray-600 space-y-2">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Beginner project ideas</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Explaining HTML/CSS</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Debugging simple code</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span> Study tips & resources</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- suggestion chips (also clickable) -->
+                    <div class="mt-6 w-full">
+                        <p class="text-xs text-gray-500 mb-2 text-left">TRY ASKING</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="suggestion-chip px-3 py-2 rounded-full text-xs font-medium" data-suggest="How do I start with web dev?">🌐 web dev starter</span>
+                            <span class="suggestion-chip px-3 py-2 rounded-full text-xs font-medium" data-suggest="What's a good first project?">🚀 first project</span>
+                            <span class="suggestion-chip px-3 py-2 rounded-full text-xs font-medium" data-suggest="Explain flexbox simply">📐 flexbox</span>
+                            <span class="suggestion-chip px-3 py-2 rounded-full text-xs font-medium" data-suggest="I'm stuck with JavaScript">⚡ js help</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- right panel: chat window -->
+            <div class="lg:w-2/3 flex flex-col bg-gray-50">
+                <!-- chat messages area -->
+                <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4 h-96 lg:h-[520px]">
+                    <!-- welcome message from boot -->
+                    <div class="flex items-start gap-3 message-appear">
+                        <div class="w-8 h-8 rounded-full bg-purple-200 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-robot text-purple-700 text-sm"></i>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[80%]">
+                            <p class="text-sm text-gray-800">👋 Hey! I'm your learning assistant. Ask me anything about study plans, projects, or coding basics.</p>
+                            <span class="text-xs text-gray-400 mt-1 block">just now</span>
+                        </div>
+                    </div>
+                    <!-- example user message (static but shows style) -->
+                    <div class="flex items-start gap-3 justify-end message-appear">
+                        <div class="bg-purple-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-[80%] order-2">
+                            <p class="text-sm">What beginner project should I build?</p>
+                            <span class="text-xs text-purple-200 mt-1 block">you</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 order-1">
+                            <i class="fa-regular fa-user text-purple-600"></i>
+                        </div>
+                    </div>
+                    <!-- boot response to that -->
+                    <div class="flex items-start gap-3 message-appear">
+                        <div class="w-8 h-8 rounded-full bg-purple-200 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-robot text-purple-700 text-sm"></i>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[80%]">
+                            <p class="text-sm text-gray-800">A personal portfolio page or a to-do list are great starters! Would you like HTML/CSS template ideas? 😊</p>
+                            <span class="text-xs text-gray-400 mt-1 block">a few seconds ago</span>
+                        </div>
+                    </div>
+                    <!-- typing indicator placeholder (will be shown when simulating) -->
+                </div>
+
+                <!-- input area with suggestion chips (mobile friendly) -->
+                <div class="border-t border-gray-200 p-4 bg-white">
+                    <!-- quick chips row (scroll on mobile) -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="suggestion-chip px-3 py-1.5 rounded-full text-xs" data-suggest="How to center a div?">🎯 center div</span>
+                        <span class="suggestion-chip px-3 py-1.5 rounded-full text-xs" data-suggest="Best free courses?">📚 free courses</span>
+                        <span class="suggestion-chip px-3 py-1.5 rounded-full text-xs" data-suggest="What is API?">🔗 what's API?</span>
+                        <span class="suggestion-chip px-3 py-1.5 rounded-full text-xs" data-suggest="JavaScript array methods">📋 js arrays</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="userInput" placeholder="Ask me anything..." class="flex-1 border border-gray-300 rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                        <button id="sendButton" class="bg-purple-600 hover:bg-purple-700 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-md transition-all">
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2 text-center">Boot is learning — answers are simulated but friendly 😊</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- feature highlights (small cards) -->
+         <section class="gsap">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4 hover-card-elevate">
+                <i class="fa-regular fa-clock text-3xl text-purple-500"></i>
+                <div><h3 class="font-semibold text-gray-800">24/7 availability</h3><p class="text-sm text-gray-500">Always here to answer</p></div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4 hover-card-elevate">
+                <i class="fa-regular fa-lightbulb text-3xl text-purple-500"></i>
+                <div><h3 class="font-semibold text-gray-800">Beginner friendly</h3><p class="text-sm text-gray-500">Simple, clear explanations</p></div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-4 hover-card-elevate">
+                <i class="fa-regular fa-message text-3xl text-purple-500"></i>
+                <div><h3 class="font-semibold text-gray-800">Study suggestions</h3><p class="text-sm text-gray-500">Projects & resources</p></div>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4 max-w-7xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4">eStudy<span class="text-white">.</span></h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Building the ultimate learning hub for curious minds.
+                        Interactive, inclusive, and intelligent.</p>
+                    <div class="flex space-x-5">
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Home</a>
+                        </li>
+                        <li><a href="html&css.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">All
+                                courses</a></li>
+                        <li><a href="practice.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Question
+                                bank</a></li>
+                        <li><a href="ai.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">AI BOOt
+                            </a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Popular tracks</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Web
+                                development</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Data
+                                science</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Mobile
+                                design</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Machine
+                                learning</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Cloud
+                                computing</a></li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Help & support</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Biratnagar, Nepal</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                            <span class="text-gray-400">+977 9800000000</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                            <span class="text-gray-400">anotheruser67@mail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- bottom copyright -->
+            <div
+                class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>© 2025 eStudy. All rights reserved. — learn differently</p>
+                <div class="flex space-x-6 mt-3 md:mt-0">
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Privacy</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Terms</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- mobile menu javascript (copied from original, minimal) + chat simulation -->
+    <script>
+        (function() {
+            // mobile menu (same as earlier)
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+                closeBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+            }
+            const coursesToggle = document.getElementById('mobileCoursesToggle');
+            const coursesMenu = document.getElementById('mobileCoursesMenu');
+            const coursesChevron = document.getElementById('coursesChevron');
+            if (coursesToggle && coursesMenu && coursesChevron) {
+                coursesToggle.addEventListener('click', () => {
+                    coursesMenu.classList.toggle('hidden');
+                    coursesChevron.style.transform = coursesMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                });
+            }
+            const questionToggle = document.getElementById('mobileQuestionToggle');
+            const questionMenu = document.getElementById('mobileQuestionMenu');
+            const questionChevron = document.getElementById('questionChevron');
+            if (questionToggle && questionMenu && questionChevron) {
+                questionToggle.addEventListener('click', () => {
+                    questionMenu.classList.toggle('hidden');
+                    questionChevron.style.transform = questionMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                });
+            }
+
+            // ----- CHAT BOOT SIMULATION (attractive & simple) -----
+            const chatMessages = document.getElementById('chatMessages');
+            const userInput = document.getElementById('userInput');
+            const sendButton = document.getElementById('sendButton');
+            const suggestionChips = document.querySelectorAll('.suggestion-chip');
+
+            // helper to add a message
+            function addMessage(text, sender = 'user') {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `flex items-start gap-3 message-appear ${sender === 'user' ? 'justify-end' : ''}`;
+
+                if (sender === 'user') {
+                    messageDiv.innerHTML = `
+                        <div class="bg-purple-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-[80%] order-2">
+                            <p class="text-sm">${text}</p>
+                            <span class="text-xs text-purple-200 mt-1 block">just now</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0 order-1">
+                            <i class="fa-regular fa-user text-purple-600"></i>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-purple-200 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-robot text-purple-700 text-sm"></i>
+                        </div>
+                        <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-[80%]">
+                            <p class="text-sm text-gray-800">${text}</p>
+                            <span class="text-xs text-gray-400 mt-1 block">just now</span>
+                        </div>
+                    `;
+                }
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // boot typing simulation
+            function bootTypingAndRespond(reply) {
+                // show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'flex items-start gap-3 message-appear typing-container';
+                typingDiv.id = 'typingIndicator';
+                typingDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-purple-200 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-robot text-purple-700 text-sm"></i>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none px-4 py-4 shadow-sm">
+                        <div class="typing-indicator flex">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                setTimeout(() => {
+                    document.getElementById('typingIndicator')?.remove();
+                    addMessage(reply, 'boot');
+                }, 1200);
+            }
+
+            // generate simple reply based on keywords (beginner friendly)
+            function getBootReply(userMsg) {
+                const msg = userMsg.toLowerCase();
+                if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey')) return "Hi there! 👋 How can I assist with your learning today?";
+                if (msg.includes('project') && msg.includes('beginner')) return "A personal portfolio page or a to-do list are awesome first projects! Want guidance?";
+                if (msg.includes('flexbox')) return "Flexbox helps arrange items in rows/columns. Try `display: flex;` on parent, then `justify-content` to align!";
+                if (msg.includes('center a div')) return "Use `margin: 0 auto;` on a block element, or for flex: `display: flex; justify-content: center; align-items: center;`";
+                if (msg.includes('html')) return "HTML is the skeleton — tags like `<div>`, `<p>`, `<h1>` structure your page. Want a cheat sheet?";
+                if (msg.includes('css')) return "CSS makes things pretty! Colors, fonts, layout. Start with selectors and properties.";
+                if (msg.includes('javascript') || msg.includes('js')) return "JavaScript adds interactivity. Try `console.log()` and `document.querySelector()` to begin.";
+                if (msg.includes('free courses')) return "freeCodeCamp, The Odin Project, and CS50 are excellent free resources!";
+                if (msg.includes('api')) return "An API lets apps talk to each other. Like fetching weather data for your site.";
+                if (msg.includes('thank')) return "You're welcome! 😊 Keep learning — I'm here if you need more help.";
+                if (msg.includes('study plan')) return "Plan 30 mins daily, build tiny projects, and review. Want a sample schedule?";
+                if (msg.includes(' stuck ')) return "Debugging is normal! Break the problem into parts, google error messages, or ask me specific 😊";
+                return "That's a great question! 😊 I'd recommend breaking it down. Could you tell me more about what you're learning?";
+            }
+
+            // send message handler
+            function handleSend() {
+                const text = userInput.value.trim();
+                if (text === '') return;
+                addMessage(text, 'user');
+                userInput.value = '';
+
+                const reply = getBootReply(text);
+                bootTypingAndRespond(reply);
+            }
+
+            sendButton.addEventListener('click', handleSend);
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSend();
+            });
+
+            // suggestion chips
+            suggestionChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const suggestText = chip.getAttribute('data-suggest') || chip.innerText;
+                    userInput.value = suggestText;
+                    handleSend();
+                });
+            });
+
+            // example: if they click the left panel suggestions (the ones with data-suggest)
+        })();
+
+               
+  // GSAP Animation Code
+  document.addEventListener('DOMContentLoaded', function () {
+    // Register ScrollTrigger plugin
+    if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Animation for all sections with class 'gsap'
+    gsap.utils.toArray(".gsap").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 70,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          markers: false
+        }
+      });
+    });
+
+    // Special animation for grid items (cards)
+    if (document.querySelector('.countries .grid > div')) {
+      gsap.from(".countries .grid > div", {
+        opacity: 1,
+        y: 10,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.2)",
+        scrollTrigger: {
+          trigger: ".countries .grid",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+
+
+  });
+  var errorBox = document.getElementById("errorBox");
+  errorBox.style.display = "block"; // Show the box
+  setTimeout(function () {
+    errorBox.style.display = "none"; // Hide the box after 3 seconds
+  }, 3000);
+
+
+    </script>
+    <!-- fix for font awesome (kit or cdn) — we used official -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

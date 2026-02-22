@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStudy · projects showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* existing styles from original (kept for consistency) */
+        .dropdown-enter { opacity:0; transform:translateY(-8px); pointer-events:none; }
+        .dropdown-active { opacity:1; transform:translateY(0); pointer-events:auto; transition:opacity 0.2s ease, transform 0.2s ease; }
+        .group:hover .dropdown-menu { opacity:1; transform:translateY(0); pointer-events:auto; }
+        .hover-card-elevate { transition:all 0.25s ease; }
+        .hover-card-elevate:hover { transform:translateY(-6px); box-shadow:0 25px 30px -12px rgba(147,51,234,0.15), 0 8px 15px -8px rgba(0,0,0,0.1); }
+        .support-glow { background:linear-gradient(145deg, #ffffff 0%, #faf5ff 100%); }
+        .faq-transition { transition:background-color 0.2s, transform 0.2s; }
+        .animate-pulse-slow { animation:pulse 3s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+        .quiz-option { transition:all 0.15s ease; cursor:pointer; border:2px solid transparent; }
+        .quiz-option.selected { border-color:#8b5cf6; background-color:#f5f3ff; }
+        .quiz-option.correct-highlight { background-color:#dcfce7; border-color:#22c55e; }
+        .quiz-option.wrong-highlight { background-color:#fee2e2; border-color:#ef4444; }
+
+        /* additional project card filter animations */
+        .project-filter-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .filter-hide {
+            display: none;
+        }
+        /* subtle gradient border effect for featured */
+        .gradient-border {
+            position: relative;
+            background: white;
+            border-radius: 1.5rem;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(135deg, #c084fc, #f9a8d4, #818cf8);
+            border-radius: 1.8rem;
+            z-index: -1;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========  MAIN PROJECTS PAGE CONTENT (beginner friendly) ========== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+
+        <!-- header with beginner-friendly twist -->
+         <section class="gsap">
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold tracking-wide mb-4">🌱 beginner friendly · learn by building</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600 mb-3">Simple starter projects</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Perfect for newcomers — build your first portfolio with these approachable ideas.</p>
+        </div>
+        </section>
+
+        <!-- filter chips (same categories, but projects now use beginner topics) -->
+         <section class="gsap">
+        <div class="flex flex-wrap justify-center gap-3 mb-14">
+            <button data-filter="all" class="filter-chip active bg-purple-700 text-white px-5 py-2.5 rounded-full font-medium shadow-md hover:shadow-lg transition-all">All projects</button>
+            <button data-filter="web" class="filter-chip bg-white text-gray-700 px-5 py-2.5 rounded-full font-medium shadow-sm hover:shadow-md hover:bg-purple-50 transition-all border border-gray-200">Web dev</button>
+            <button data-filter="data" class="filter-chip bg-white text-gray-700 px-5 py-2.5 rounded-full font-medium shadow-sm hover:shadow-md hover:bg-purple-50 transition-all border border-gray-200">Data science</button>
+            <button data-filter="mobile" class="filter-chip bg-white text-gray-700 px-5 py-2.5 rounded-full font-medium shadow-sm hover:shadow-md hover:bg-purple-50 transition-all border border-gray-200">Mobile design</button>
+            <button data-filter="ml" class="filter-chip bg-white text-gray-700 px-5 py-2.5 rounded-full font-medium shadow-sm hover:shadow-md hover:bg-purple-50 transition-all border border-gray-200">Machine learning</button>
+        </div>
+        </section>
+
+        <!-- featured project card (changed from AI recommender to beginner Study Planner) -->
+         <section class="gsap">
+        <div class="gradient-border mb-16 p-6 md:p-8 flex flex-col md:flex-row gap-8 items-center bg-white rounded-3xl shadow-xl hover-card-elevate">
+            <div class="md:w-1/3 flex justify-center">
+                <div class="w-40 h-40 md:w-56 md:h-56 bg-gradient-to-br from-green-200 to-purple-200 rounded-3xl flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-calendar-check text-6xl text-purple-700 opacity-80"></i> <!-- simpler icon -->
+                </div>
+            </div>
+            <div class="md:w-2/3">
+                <span class="text-sm font-bold text-purple-600 uppercase tracking-wider">🔥 featured project</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-1 mb-3">📚 Study Planner</h2>
+                <p class="text-gray-600 text-lg mb-5">A simple HTML/CSS/JS planner to track homework, exams, and daily goals. No complex setup — just HTML, CSS and a little JavaScript.</p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1 text-gray-500"><i class="fa-regular fa-file-code text-purple-500"></i> HTML, CSS, JS</span>
+                    <span class="flex items-center gap-1 text-gray-500"><i class="fa-regular fa-calendar text-purple-500"></i> March 2025</span>
+                    <span class="flex items-center gap-1 text-gray-500"><i class="fa-regular fa-user-group text-purple-500"></i> Solo project</span>
+                    <a href="#" class="ml-auto bg-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-700 transition shadow-md">View case study →</a>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- projects grid (cards) — all topics simplified for beginners -->
+         <section class="gsap">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 project-grid">
+            <!-- card 1 (web) beginner: personal page -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="web">
+                <div class="h-44 bg-gradient-to-r from-blue-400 to-cyan-300 flex items-center justify-center relative">
+                    <i class="fa-solid fa-user text-5xl text-white opacity-60"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-blue-600 text-xs px-3 py-1 rounded-full font-bold shadow">web</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">My personal page</h3>
+                    <p class="text-gray-500 text-sm mb-4">HTML, CSS, basic flexbox</p>
+                    <p class="text-gray-600 mb-5">A simple "about me" page with photo, hobbies, and a contact button.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2 transition-all">view <i class="fa-solid fa-arrow-right text-sm"></i></a>
+                </div>
+            </div>
+            <!-- card 2 (data) beginner: class grade tracker -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="data">
+                <div class="h-44 bg-gradient-to-r from-emerald-400 to-teal-400 flex items-center justify-center">
+                    <i class="fa-solid fa-chart-simple text-5xl text-white opacity-70"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-emerald-600 text-xs px-3 py-1 rounded-full font-bold shadow">data</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Grade tracker</h3>
+                    <p class="text-gray-500 text-sm mb-4">Excel / Google Sheets</p>
+                    <p class="text-gray-600 mb-5">Spreadsheet that calculates average, letter grade, and progress bar.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2">view <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- card 3 (mobile) beginner: food menu UI -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="mobile">
+                <div class="h-44 bg-gradient-to-r from-pink-400 to-rose-300 flex items-center justify-center">
+                    <i class="fa-solid fa-cake-candles text-5xl text-white opacity-70"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-pink-600 text-xs px-3 py-1 rounded-full font-bold shadow">mobile</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Cafe menu screen</h3>
+                    <p class="text-gray-500 text-sm mb-4">Figma (or paper wireframe)</p>
+                    <p class="text-gray-600 mb-5">Simple mobile mockup for a coffee shop – list view with images.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2">view <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- card 4 (ml) beginner: "teachable machine" toy -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="ml">
+                <div class="h-44 bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center">
+                    <i class="fa-solid fa-hand-peace text-5xl text-white opacity-70"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-purple-600 text-xs px-3 py-1 rounded-full font-bold shadow">ML</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Rock-paper-scissors AI</h3>
+                    <p class="text-gray-500 text-sm mb-4">Teachable Machine / p5.js</p>
+                    <p class="text-gray-600 mb-5">Train a simple model with your webcam to recognise hand poses.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2">view <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- card 5 (web) beginner: recipe card -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="web">
+                <div class="h-44 bg-gradient-to-r from-amber-400 to-orange-300 flex items-center justify-center">
+                    <i class="fa-solid fa-kitchen-set text-5xl text-white opacity-70"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-amber-600 text-xs px-3 py-1 rounded-full font-bold shadow">web</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Recipe card component</h3>
+                    <p class="text-gray-500 text-sm mb-4">HTML & CSS only</p>
+                    <p class="text-gray-600 mb-5">A beautiful card showing ingredients and steps for a smoothie.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2">view <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- card 6 (data) beginner: survey chart -->
+            <div class="project-card bg-white rounded-2xl shadow-lg overflow-hidden hover-card-elevate border border-gray-100" data-category="data">
+                <div class="h-44 bg-gradient-to-r from-sky-500 to-blue-500 flex items-center justify-center">
+                    <i class="fa-solid fa-chart-pie text-5xl text-white opacity-70"></i>
+                    <span class="absolute top-3 right-3 bg-white/90 text-blue-600 text-xs px-3 py-1 rounded-full font-bold shadow">data</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Favorite pet survey</h3>
+                    <p class="text-gray-500 text-sm mb-4">Google Forms + Charts</p>
+                    <p class="text-gray-600 mb-5">Collect responses and visualize with pie/bar charts — no code.</p>
+                    <a href="#" class="text-purple-600 font-semibold inline-flex items-center gap-1 hover:gap-2">view <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- call to action (beginner-friendly tone) -->
+         <section class="gsap">
+        <div class="mt-20 bg-purple-50 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 border border-purple-200 shadow-inner">
+            <div>
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Just starting your coding journey?</h3>
+                <p class="text-gray-600 text-lg">Share your very first project — get encouraging feedback from our community.</p>
+            </div>
+            <button class="bg-purple-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-purple-800 transition-all flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-regular fa-heart"></i> Submit project
+            </button>
+        </div>
+        </section>
+    </main>
+
+    <!-- simple footer -->
+    <footer class="bg-white border-t mt-10 py-6 text-center text-gray-500 text-sm">
+        © 2025 eStudy · learn by building. All rights reserved.
+    </footer>
+
+    <!-- minimal javascript for mobile menu + filter + mobile dropdowns (unchanged) -->
+    <script>
+        (function() {
+            // mobile menu toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('translate-x-full');
+                });
+                closeBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+            }
+
+            // mobile dropdowns (courses & question)
+            const coursesToggle = document.getElementById('mobileCoursesToggle');
+            const coursesMenu = document.getElementById('mobileCoursesMenu');
+            const coursesChevron = document.getElementById('coursesChevron');
+            if (coursesToggle && coursesMenu && coursesChevron) {
+                coursesToggle.addEventListener('click', () => {
+                    coursesMenu.classList.toggle('hidden');
+                    coursesChevron.style.transform = coursesMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                });
+            }
+            const questionToggle = document.getElementById('mobileQuestionToggle');
+            const questionMenu = document.getElementById('mobileQuestionMenu');
+            const questionChevron = document.getElementById('questionChevron');
+            if (questionToggle && questionMenu && questionChevron) {
+                questionToggle.addEventListener('click', () => {
+                    questionMenu.classList.toggle('hidden');
+                    questionChevron.style.transform = questionMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+                });
+            }
+
+            // PROJECT FILTERING (works with new beginner cards)
+            const filterChips = document.querySelectorAll('.filter-chip');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            function filterProjects(category) {
+                projectCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.classList.remove('filter-hide');
+                    } else {
+                        card.classList.add('filter-hide');
+                    }
+                });
+                // update active chip style
+                filterChips.forEach(chip => {
+                    const chipCat = chip.dataset.filter;
+                    if (chipCat === category) {
+                        chip.classList.remove('bg-white', 'text-gray-700', 'border-gray-200');
+                        chip.classList.add('bg-purple-700', 'text-white', 'shadow-md');
+                    } else {
+                        chip.classList.remove('bg-purple-700', 'text-white', 'shadow-md');
+                        chip.classList.add('bg-white', 'text-gray-700', 'border-gray-200');
+                    }
+                });
+            }
+
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', (e) => {
+                    const category = e.currentTarget.dataset.filter;
+                    filterProjects(category);
+                });
+            });
+
+            // initial active "all"
+            filterProjects('all');
+        })();
+
+        // GSAP Animation Code
+  document.addEventListener('DOMContentLoaded', function () {
+    // Register ScrollTrigger plugin
+    if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Animation for all sections with class 'gsap'
+    gsap.utils.toArray(".gsap").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 70,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          markers: false
+        }
+      });
+    });
+
+    // Special animation for grid items (cards)
+    if (document.querySelector('.countries .grid > div')) {
+      gsap.from(".countries .grid > div", {
+        opacity: 1,
+        y: 10,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.2)",
+        scrollTrigger: {
+          trigger: ".countries .grid",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+
+
+  });
+  var errorBox = document.getElementById("errorBox");
+  errorBox.style.display = "block"; // Show the box
+  setTimeout(function () {
+    errorBox.style.display = "none"; // Hide the box after 3 seconds
+  }, 3000);
+
+   
+    </script>
+    <style>
+        /* helper hide class for filter */
+        .filter-hide { display: none; }
+        .project-card { position: relative; transition: all 0.2s; }
+        .filter-chip.active { background-color: #7e22ce; color: white; }
+    </style>
+</body>
+</html>

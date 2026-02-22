@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStudy · next‑gen contact</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <section class="gsap">
+        <div class="text-center mb-10">
+            <div
+                class="inline-flex items-center bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></span> 5 support team members online
+            </div>
+            <h1
+                class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-purple-500 mb-4">
+                we're here to help
+            </h1>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">Advanced support center — reach out via form, chat, or
+                explore our help resources below.</p>
+        </div>
+        </section>
+
+        <section class="gsap">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+            <div class="lg:col-span-2 bg-white rounded-3xl shadow-md border border-purple-100 p-7">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fa-regular fa-pen-to-square text-purple-600 mr-3"></i>Send detailed message
+                    <span class="ml-auto text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">response within
+                        2h</span>
+                </h2>
+
+                <form action="#" method="POST" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Full name</label>
+                            <input type="text" placeholder="Alex Thapa"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-300 focus:border-purple-400 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">Email address</label>
+                            <input type="email" placeholder="alex@example.com"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-300 focus:border-purple-400 outline-none transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Subject</label>
+                        <input type="text" placeholder="I need help with..."
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-300 focus:border-purple-400 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Message</label>
+                        <textarea rows="4" placeholder="Please describe your question or issue in detail..."
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-300 focus:border-purple-400 outline-none transition resize-none"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <label class="flex items-center text-sm text-gray-600">
+                            <input type="checkbox"
+                                class="h-4 w-4 text-purple-600 rounded border-gray-300 focus:ring-purple-500 mr-2">
+                            I'd like to receive learning resources
+                        </label>
+                        <button type="submit"
+                            class="bg-purple-700 hover:bg-purple-800 text-white font-semibold px-9 py-3 rounded-full shadow-sm transition flex items-center">
+                            <i class="fa-regular fa-paper-plane mr-2"></i> send message
+                        </button>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+        </section>
+
+        <section class="gsap">
+        <div class="mt-14 bg-white rounded-3xl border border-purple-100 p-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 flex items-center"><i
+                            class="fa-regular fa-circle-question text-purple-500 mr-2"></i> frequently asked questions
+                    </h3>
+                    <p class="text-gray-600 mt-2 max-w-2xl">answers to common inquiries – expanded list below</p>
+                </div>
+                <a href="#"
+                    class="mt-4 md:mt-0 bg-purple-100 hover:bg-purple-200 text-purple-800 px-6 py-3 rounded-full font-medium transition inline-flex items-center">visit
+                    full help center <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5 mt-8">
+                <div class="border border-gray-100 rounded-2xl p-5 hover:bg-purple-50/30 transition">
+                    <p class="font-semibold text-gray-800 flex items-center"><span
+                            class="w-6 h-6 bg-purple-100 rounded-full text-purple-700 inline-flex items-center justify-center text-sm mr-2">1</span>
+                        How do I reset my password?</p>
+                    <p class="text-sm text-gray-500 mt-2 ml-8">Click "Login" → "Forgot password". We'll send a reset
+                        link to your registered email within seconds.</p>
+                </div>
+                <div class="border border-gray-100 rounded-2xl p-5 hover:bg-purple-50/30 transition">
+                    <p class="font-semibold text-gray-800 flex items-center"><span
+                            class="w-6 h-6 bg-purple-100 rounded-full text-purple-700 inline-flex items-center justify-center text-sm mr-2">2</span>
+                        Do you offer certificates?</p>
+                    <p class="text-sm text-gray-500 mt-2 ml-8">Yes, most career tracks include verified certificates
+                        (PDF + blockchain option).</p>
+                </div>
+                <div class="border border-gray-100 rounded-2xl p-5 hover:bg-purple-50/30 transition">
+                    <p class="font-semibold text-gray-800 flex items-center"><span
+                            class="w-6 h-6 bg-purple-100 rounded-full text-purple-700 inline-flex items-center justify-center text-sm mr-2">3</span>
+                        Can I switch subscription plans?</p>
+                    <p class="text-sm text-gray-500 mt-2 ml-8">Absolutely. You can upgrade or downgrade from your
+                        account settings. Changes reflect next cycle.</p>
+                </div>
+                <div class="border border-gray-100 rounded-2xl p-5 hover:bg-purple-50/30 transition">
+                    <p class="font-semibold text-gray-800 flex items-center"><span
+                            class="w-6 h-6 bg-purple-100 rounded-full text-purple-700 inline-flex items-center justify-center text-sm mr-2">4</span>
+                        How to contact instructor?</p>
+                    <p class="text-sm text-gray-500 mt-2 ml-8">Each course has a dedicated Q&A section. For private
+                        matters, use our support form.</p>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="gsap">
+        <div class="grid grid-cols-1 justify-items-center mb-14 mt-8">
+            <!-- CARD 1: Customer support (enhanced) - centered -->
+            <div
+                class="bg-white rounded-2xl shadow-md border border-purple-100 p-6 hover-card-elevate flex flex-col items-center relative overflow-hidden group w-full max-w-2xl">
+                <div
+                    class="absolute top-0 right-0 w-20 h-20 bg-purple-50 rounded-bl-full -mr-8 -mt-8 transition-all group-hover:scale-150">
+                </div>
+                <div
+                    class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-700 mb-4 z-10">
+                    <i class="fa-regular fa-headset text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2 z-10">Customer support</h3>
+                <p class="text-gray-500 text-sm mb-4 z-10">Multilingual, 24/7 priority assistance</p>
+                <div class="space-y-3 text-gray-700 w-full z-10">
+                    <div class="flex items-center bg-purple-50/70 p-3 rounded-xl">
+                        <i class="fa-regular fa-envelope text-purple-600 w-7 text-lg"></i>
+                        <span class="font-mono text-sm">help.advanced@estudy.io</span>
+                    </div>
+                    <div class="flex items-center bg-purple-50/70 p-3 rounded-xl">
+                        <i class="fa-regular fa-phone text-purple-600 w-7 text-lg"></i>
+                        <span>+977 9800123456 (hotline)</span>
+                    </div>
+                    <div class="flex items-center bg-purple-50/70 p-3 rounded-xl">
+                        <i class="fa-regular fa-clock text-purple-600 w-7 text-lg"></i>
+                        <span>24/7 – including holidays</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+    </main>
+
+     <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4 max-w-7xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4">eStudy<span class="text-white">.</span></h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Building the ultimate learning hub for curious minds.
+                        Interactive, inclusive, and intelligent.</p>
+                    <div class="flex space-x-5">
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Home</a>
+                        </li>
+                        <li><a href="html&css.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">All
+                                courses</a></li>
+                        <li><a href="practice.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Question
+                                bank</a></li>
+                        <li><a href="ai.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">AI BOOt
+                            </a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Popular tracks</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Web
+                                development</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Data
+                                science</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Mobile
+                                design</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Machine
+                                learning</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Cloud
+                                computing</a></li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Help & support</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Biratnagar, Nepal</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                            <span class="text-gray-400">+977 9800000000</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                            <span class="text-gray-400">anotheruser67@mail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- bottom copyright -->
+            <div
+                class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>© 2025 eStudy. All rights reserved. — learn differently</p>
+                <div class="flex space-x-6 mt-3 md:mt-0">
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Privacy</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Terms</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- mobile nav script (original simplified) -->
+    <script>
+        (function () {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+                closeBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+
+                const mobileLinks = document.querySelectorAll('#mobile-menu a, #mobile-menu button:not(#mobileCoursesToggle):not(#mobileQuestionToggle)');
+                mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full')));
+            }
+            // dropdown toggles
+            function toggle(btn, menu, chev) {
+                if (!btn || !menu || !chev) return;
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    menu.classList.toggle('hidden');
+                    chev.classList.toggle('rotate-180');
+                });
+            }
+            toggle(document.getElementById('mobileCoursesToggle'), document.getElementById('mobileCoursesMenu'), document.getElementById('coursesChevron'));
+            toggle(document.getElementById('mobileQuestionToggle'), document.getElementById('mobileQuestionMenu'), document.getElementById('questionChevron'));
+        })();
+w
+
+    </script>
+</body>
+
+</html>

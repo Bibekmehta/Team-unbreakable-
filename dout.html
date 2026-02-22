@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStudy · Ask doubt</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+     
+        .dropdown-enter {
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+        }
+
+        .dropdown-active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+       
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* extra hover for cards */
+        .doubt-card-hover {
+            transition: all 0.2s ease;
+        }
+        .doubt-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Lightbox overlay styles (kept for consistency) */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(8px);
+        }
+        .lightbox-overlay.active {
+            display: flex;
+        }
+        .lightbox-image {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 3px solid white;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 10000;
+        }
+        .lightbox-close:hover {
+            color: #c084fc;
+            transform: scale(1.1);
+        }
+        .lightbox-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 20px;
+            border-radius: 40px;
+        }
+        @media (max-width: 640px) {
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="bg-purple-700 shadow-lg sticky top-0 z-30 h-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-16">
+
+                <!-- Logo with animation -->
+                <div class="flex items-center ">
+                    <a href="#"
+                        class="flex items-center gap-2 text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                        <i class="fa-solid fa-graduation-cap text-2xl md:text-4xl"></i>
+                        <span>eStudy</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex md:items-center md:space-x-6 lg:space-x-8">
+
+                    <a href="index.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Home</a>
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Courses</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="html&css.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>HTML & CSS</a>
+                                <a href="javascript.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>JavaScript</a>
+                                <a href="cpro.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>C Programming</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="python.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class=" w-5 text-purple-500"></i>Python</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">
+                            <span>Question</span>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div
+                            class="dropdown-menu absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-purple-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2 text-gray-800">
+                                <a href="practice.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-pen-to-square mr-3 w-5 text-purple-500"></i>Questions</a>
+                                <div class="border-t my-1 border-gray-100"></div>
+                                <a href="dout.html"
+                                    class="block px-5 py-2 hover:bg-purple-50 hover:text-purple-700 font-medium"><i
+                                        class="fa-regular fa-lightbulb mr-3 w-5 text-purple-500"></i>Ask doubt</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <a href="ai.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">AI Boot</a>
+                    <a href="quiz.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Quiz</a>
+                    <a href="contact.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Contact</a>
+                    <a href="project.html"
+                        class="text-white font-medium px-3 py-2 rounded-lg hover:bg-purple-600 transition duration-200">Projects</a>
+
+
+
+                    <button
+                        class="bg-white text-purple-700 px-6 py-2.5 rounded-full font-semibold hover:bg-purple-100 hover:shadow-md transition-all duration-200 ml-2">
+                        <i class="fa-regular fa-user mr-1"></i> Login
+                    </button>
+                </div>
+
+                <!-- mobile menu button (hamburger) -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-white p-2 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu overlay (slide from right) -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-purple-800 bg-opacity-98 backdrop-blur-sm z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+            <div class="flex justify-end p-5">
+                <button id="close-btn" class="text-white p-2 rounded-full hover:bg-purple-600">
+                    <i class="fa-solid fa-xmark text-3xl"></i>
+                </button>
+            </div>
+
+            <!-- mobile menu content with dropdowns (accordion style) -->
+            <div class="flex flex-col items-start px-8 space-y-5 overflow-y-auto max-h-screen pb-10">
+
+                <!-- Mobile logo at top -->
+                <div class="flex items-center gap-2 py-2 border-b border-purple-500 w-full">
+                    <img src="image/logo.png" alt="eStudy logo" class="h-8 w-auto object-contain">
+                    <span class="text-white text-2xl font-bold">eStudy</span>
+                </div>
+
+                <a href="index.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Home</a>
+
+                <!-- mobile courses expandable (simple collapsible) -->
+                <div class="w-full">
+                    <button id="mobileCoursesToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Courses</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="coursesChevron"></i>
+                    </button>
+                    <div id="mobileCoursesMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="html&css.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-code mr-3 w-6"></i>HTML&CSS</a>
+                        <a href="javascript.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-chart-line mr-3 w-6"></i>JavaScript</a>
+                        <a href="cpro.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-mobile mr-3 w-6"></i>C Programming</a>
+                        <a href="python.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-rocket mr-3 w-6"></i>Python</a>
+                    </div>
+                </div>
+
+                <!-- mobile question expandable -->
+                <div class="w-full">
+                    <button id="mobileQuestionToggle"
+                        class="flex justify-between items-center w-full text-white text-2xl font-medium py-2 border-b border-purple-500">
+                        <span>Question</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200" id="questionChevron"></i>
+                    </button>
+                    <div id="mobileQuestionMenu" class="hidden mt-3 ml-4 space-y-3">
+                        <a href="practice.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-pen-to-square mr-3 w-6"></i>Question</a>
+                        <a href="dout.html" class="block text-purple-100 text-xl"><i
+                                class="fa-regular fa-lightbulb mr-3 w-6"></i>Ask doubt</a>
+                    </div>
+                </div>
+
+                <a href="ai.html" class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">AI
+                    Boot</a>
+                <a href="quiz.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Quiz</a>
+                <a href="contact.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Contact</a>
+                <a href="project.html"
+                    class="text-white text-2xl font-medium py-2 border-b border-purple-500 w-full">Projects</a>
+
+
+                <button
+                    class="mt-6 bg-white text-purple-700 px-10 py-4 rounded-full font-bold text-xl w-full shadow-lg hover:bg-purple-100">
+                    <i class="fa-regular fa-user mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+      
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        
+        <div class="bg-white rounded-3xl shadow-sm p-8 md:p-12 text-center border border-purple-100 mb-16">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-700 via-purple-600 to-purple-500 mb-6">
+                Ask a doubt
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+                Stuck on a problem? Get help from the community and our experts. Upload images of your code for better assistance.
+            </p>
+           
+           
+            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-purple-700 hover:bg-purple-800 text-white font-semibold px-8 py-4 rounded-xl text-lg transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-pen-to-square"></i> Post your doubt
+                </a>
+                <a href="#" class="bg-white border-2 border-purple-200 hover:border-purple-400 text-purple-700 font-semibold px-8 py-4 rounded-xl text-lg transition shadow-sm flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-message"></i> Browse Q&A
+                </a>
+            </div>
+        </div>
+
+       
+        <!-- main content: ask doubt form + recent doubts -->
+        <div class="grid grid-cols-1 lg:grid-cols-1 gap-8 mb-16">
+            
+            <!-- left: ask doubt form (2/3 width) -->
+             <section class="gsap">
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- ask doubt form card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                        <i class="fa-regular fa-lightbulb text-purple-500"></i> Post your doubt
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <!-- title -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Question title</label>
+                            <input type="text" placeholder="e.g., How to fix this closure error?" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-300">
+                        </div>
+                        
+                        <!-- category -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                            <select class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-300 bg-white">
+                                <option>Select a topic</option>
+                                <option>HTML & CSS</option>
+                                <option>JavaScript</option>
+                                <option>C Programming</option>
+                                <option>Python</option>
+                                <option>Data structures</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <!-- description -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Describe your doubt</label>
+                            <textarea rows="4" placeholder="Explain what you're trying to do, what you've tried, and where you're stuck..." class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+                        </div>
+                        
+                        <!-- image upload area -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Attach images (optional)</label>
+                            <div class="border-2 border-dashed border-purple-200 rounded-xl p-5 text-center hover:border-purple-400 transition group">
+                                <i class="fa-regular fa-image text-3xl text-purple-300 group-hover:text-purple-400 mb-2"></i>
+                                <p class="text-sm text-gray-600 mb-1">Drag & drop or <span class="text-purple-600 font-medium">browse</span></p>
+                                <p class="text-xs text-gray-400">JPG, PNG, GIF, WEBP (max 10MB)</p>
+                                
+                                <input type="file" accept="image/*" class="hidden" id="imageUpload">
+                                
+                                <div id="previewContainer" class="mt-4 hidden">
+                                    <div class="relative inline-block">
+                                        <img src="https://via.placeholder.com/150/7733ff/ffffff?text=preview" alt="preview" class="rounded-lg max-h-28 mx-auto border">
+                                        <button class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+                                    </div>
+                                    <p class="text-xs text-green-600 mt-2">image.png ready</p>
+                                </div>
+                                
+                                <button onclick="document.getElementById('previewContainer')?.classList.remove('hidden'); this.classList.add('hidden')" class="mt-4 bg-purple-600 hover:bg-purple-700 text-white text-sm px-4 py-2 rounded-full transition w-full">
+                                    <i class="fa-regular fa-upload mr-1"></i> Choose image
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- code snippet (optional) -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Code snippet (optional)</label>
+                            <textarea rows="3" placeholder="Paste your code here..." class="w-full px-4 py-3 border border-gray-200 rounded-xl font-mono text-sm focus:outline-none focus:ring-2 focus:ring-purple-300"></textarea>
+                        </div>
+                        
+                        <!-- submit button -->
+                        <div class="flex items-center gap-4 pt-2">
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-6 py-3 rounded-xl transition flex items-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i> Post doubt
+                            </button>
+                            <button class="text-gray-500 hover:text-gray-700 text-sm">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+        </section>
+
+       
+
+        <!-- expert help banner -->
+         <section class="gsap">
+        <div class="bg-gradient-to-r from-purple-700 to-purple-600 rounded-3xl p-10 md:p-12 text-center text-white shadow-xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Get expert help</h2>
+            <p class="text-purple-100 text-lg max-w-2xl mx-auto mb-8">Our mentors and community are here to help you overcome any coding challenge.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-white text-purple-700 hover:bg-purple-50 font-semibold px-8 py-4 rounded-xl text-lg shadow-md flex items-center justify-center gap-2 transition">
+                    <i class="fa-regular fa-calendar"></i> Schedule session
+                </a>
+                <a href="#" class="border-2 border-white text-white hover:bg-white hover:text-purple-700 font-semibold px-8 py-4 rounded-xl text-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-message"></i> Join community chat
+                </a>
+            </div>
+        </div>
+        </section>
+
+    </main>
+
+  <footer class="bg-gray-900 text-white pt-12 pb-6 mt-12">
+        <div class="container mx-auto px-4 max-w-7xl">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+
+                <div>
+                    <h3 class="text-2xl font-bold text-purple-300 mb-4">eStudy<span class="text-white">.</span></h3>
+                    <p class="text-gray-400 mb-4 leading-relaxed">Building the ultimate learning hub for curious minds.
+                        Interactive, inclusive, and intelligent.</p>
+                    <div class="flex space-x-5">
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-white transition text-xl hover:scale-125 transform transition-transform duration-300"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Home</a>
+                        </li>
+                        <li><a href="html&css.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">All
+                                courses</a></li>
+                        <li><a href="practice.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Question
+                                bank</a></li>
+                        <li><a href="ai.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">AI BOOt
+                            </a></li>
+                        <li><a href="contact.html"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Popular tracks</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Web
+                                development</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Data
+                                science</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Mobile
+                                design</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Machine
+                                learning</a></li>
+                        <li><a href="#"
+                                class="text-gray-400 hover:text-white transition hover:translate-x-2 transform transition-transform duration-300 inline-block">Cloud
+                                computing</a></li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-white/90">Help & support</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">Biratnagar, Nepal</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-gray-400"></i>
+                            <span class="text-gray-400">+977 9800000000</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-gray-400"></i>
+                            <span class="text-gray-400">anotheruser67@mail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- bottom copyright -->
+            <div
+                class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>© 2025 eStudy. All rights reserved. — learn differently</p>
+                <div class="flex space-x-6 mt-3 md:mt-0">
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Privacy</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Terms</a>
+                    <a href="#"
+                        class="hover:text-white transition hover:scale-110 transform transition-transform duration-300">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox (kept for potential image viewing) -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <img id="lightbox-img" class="lightbox-image" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <script>
+        (function () {
+          
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('translate-x-full');
+                });
+
+                closeBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+
+                const mobileLinks = document.querySelectorAll('#mobile-menu a, #mobile-menu button:not(#mobileCoursesToggle):not(#mobileQuestionToggle)');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('translate-x-full');
+                    });
+                });
+            }
+
+            const coursesToggle = document.getElementById('mobileCoursesToggle');
+            const coursesMenu = document.getElementById('mobileCoursesMenu');
+            const coursesChevron = document.getElementById('coursesChevron');
+
+            const questionToggle = document.getElementById('mobileQuestionToggle');
+            const questionMenu = document.getElementById('mobileQuestionMenu');
+            const questionChevron = document.getElementById('questionChevron');
+
+            // helper to toggle
+            function toggleDropdown(button, menu, chevron) {
+                if (!button || !menu || !chevron) return;
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const isHidden = menu.classList.contains('hidden');
+                    if (isHidden) {
+                        menu.classList.remove('hidden');
+                        chevron.classList.add('rotate-180');
+                    } else {
+                        menu.classList.add('hidden');
+                        chevron.classList.remove('rotate-180');
+                    }
+                });
+            }
+
+            toggleDropdown(coursesToggle, coursesMenu, coursesChevron);
+            toggleDropdown(questionToggle, questionMenu, questionChevron);
+
+            if (closeBtn) {
+                closeBtn.replaceWith(closeBtn.cloneNode(true));
+                const newCloseBtn = document.getElementById('close-btn');
+                newCloseBtn.addEventListener('click', () => {
+                    mobileMenu.classList.add('translate-x-full');
+                });
+            }
+            if (menuBtn) {
+                menuBtn.replaceWith(menuBtn.cloneNode(true));
+                const newMenuBtn = document.getElementById('menu-btn');
+                newMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.remove('translate-x-full');
+                });
+            }
+
+            (function reInitMobile() {
+                const newCoursesToggle = document.getElementById('mobileCoursesToggle');
+                const newCoursesMenu = document.getElementById('mobileCoursesMenu');
+                const newCoursesChevron = document.getElementById('coursesChevron');
+                const newQuestionToggle = document.getElementById('mobileQuestionToggle');
+                const newQuestionMenu = document.getElementById('mobileQuestionMenu');
+                const newQuestionChevron = document.getElementById('questionChevron');
+
+                if (newCoursesToggle && newCoursesMenu && newCoursesChevron) {
+                    newCoursesToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (newCoursesMenu.classList.contains('hidden')) {
+                            newCoursesMenu.classList.remove('hidden');
+                            newCoursesChevron.classList.add('rotate-180');
+                        } else {
+                            newCoursesMenu.classList.add('hidden');
+                            newCoursesChevron.classList.remove('rotate-180');
+                        }
+                    });
+                }
+
+                if (newQuestionToggle && newQuestionMenu && newQuestionChevron) {
+                    newQuestionToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (newQuestionMenu.classList.contains('hidden')) {
+                            newQuestionMenu.classList.remove('hidden');
+                            newQuestionChevron.classList.add('rotate-180');
+                        } else {
+                            newQuestionMenu.classList.add('hidden');
+                            newQuestionChevron.classList.remove('rotate-180');
+                        }
+                    });
+                }
+            })();
+
+        })();
+
+        // one more safe init
+        (function finalTouch() {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuBtn && closeBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+                closeBtn.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+            }
+        })();
+
+        // Lightbox functionality (minimal, for any future images)
+        let currentIndex = 0;
+        function openLightbox(index) { /* kept for compatibility */ }
+        function closeLightbox(event) {
+            if (event.target === event.currentTarget || event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        function changeImage(direction) { /* not used here */ }
+
+        // image upload preview toggle
+        window.addEventListener('load', function() {
+            const chooseBtn = document.querySelector('button:has(.fa-upload)');
+            // if needed, additional logic
+        });
+
+                  // GSAP Animation Code
+  document.addEventListener('DOMContentLoaded', function () {
+    // Register ScrollTrigger plugin
+    if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    // Animation for all sections with class 'gsap'
+    gsap.utils.toArray(".gsap").forEach((section) => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 70,
+        duration: 0.7,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          markers: false
+        }
+      });
+    });
+
+    // Special animation for grid items (cards)
+    if (document.querySelector('.countries .grid > div')) {
+      gsap.from(".countries .grid > div", {
+        opacity: 1,
+        y: 10,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "back.out(1.2)",
+        scrollTrigger: {
+          trigger: ".countries .grid",
+          start: "top 70%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+
+
+  });
+  var errorBox = document.getElementById("errorBox");
+  errorBox.style.display = "block"; // Show the box
+  setTimeout(function () {
+    errorBox.style.display = "none"; // Hide the box after 3 seconds
+  }, 3000);
+    </script>
+</body>
+
+</html>
